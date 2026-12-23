@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A counterexample to Rosenberg's revised Orr conjecture"
+  description: >-
+    Rosenberg (2005, Section 5) proposed an asymptotic lower bound of e − 1
+    on mean adaptive-walk length under three fitness-landscape hypotheses.
+    We construct a family of random binary landscapes at every positive genome
+    length satisfying those hypotheses, with strict adjacent fitness differences.
+    A surjective binary parity-check map gives an independent dominating set
+    of local optima. Its density tends to zero, and the mean length of a
+    gradient adaptive walk tends to one. Fitnesses have identical marginal
+    distributions and positive adjacent-fitness correlation in the ensemble
+    at every length. Every realization also has positive spatial correlation
+    at sufficiently large lengths. The proposed lower bound fails by a fixed
+    positive gap at every length, refuting even the finite binary gradient case.
+  authors:
+    - "Bo Cowgill"
+  responsible_maintainers:
+    - "Bo Cowgill"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["q-bio.PE", "math.CO", "math.PR"]
+  msc2020: ["92D15", "94B05", "60C05"]
+
+sources:
+  - title: "A counterexample to Rosenberg's revised Orr conjecture"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      The counterexample and its proof were developed for this project.
+      Priority relative to other published counterexamples is unknown.
+  - title: "A sharp minimum on the mean number of steps taken in adaptive walks"
+    authors: ["Noah A. Rosenberg"]
+    id: "https://doi.org/10.1016/j.jtbi.2005.03.026"
+    location: "Journal of Theoretical Biology 237 (2005), 17–22, Section 5; definitions in Sections 1–2"
+    type: "paper"
+    relationship: "background"
+    note: "Poses the conjecture refuted here and supplies the landscape and gradient-walk definitions."
+
+status:
+  scope: >-
+    Uniform finite random fields on binary hypercubes, uniform initial genotypes,
+    and gradient adaptive walks. All positive genome lengths are covered.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "RevisedOrr.counterexample"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "RevisedOrr.revised_orr_false"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex (GPT-6) developed the mathematical counterexample and the Lean
+        proof, compared the formal statement with the source paper, and prepared
+        this submission at Bo Cowgill's direction. Lean and Mathlib were used
+        to check the proof.
+  notes: "Bo Cowgill selected the problem and directed the investigation. No independent human proof review is claimed."
+
+fidelity:
+  divergences: >-
+    The paper allows general finite alphabets and random fields and quantifies
+    over adaptive algorithms. We refute a special case with a binary alphabet,
+    a particular finite probability space for each length, and a gradient walk.
+    Mean local-optimum density is taken over the landscape ensemble. The
+    construction in fact has deterministic density at each length. The primary
+    correlation is ensemble Pearson correlation of the fitnesses of a uniformly
+    sampled ordered adjacent pair. The proof also establishes positive
+    within-landscape Pearson correlation for every realization at length at
+    least 101 and positive ensemble correlation for every fixed pair of genomes.
+    The index n denotes a genome of length n+1. No additional restrictions
+    on the source's fitness-landscape class, such as a particular stochastic
+    model or independence of fitness contributions, are assumed.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The generating agent checked the hypotheses and the gradient algorithm
+    against Sections 1, 2 and 5 of Rosenberg's paper and verified the proof
+    using Lean. No distinct human or independent agent review is claimed.
+
+alignment:
+  namespace: "RevisedOrr"
+  statements:
+    - source: "Rosenberg (2005), Section 5, revised Orr conjecture"
+      lean: "RevisedOrr.revised_orr_false"
+      module: "Solution"
+      status: "proved"
+      note: "Negates the proposed lower bound specialized to finite binary random fields and gradient adaptive walks."
+    - source: "Explicit counterexample to the conjecture in Rosenberg (2005), Section 5"
+      lean: "RevisedOrr.counterexample"
+      module: "Solution"
+      status: "proved"
+      note: "Gives the landscape family, uniformly violated lower bound, limiting mean, and positive spatial correlation at large lengths."
+
+acknowledgements: "The development uses Lean and Mathlib."
