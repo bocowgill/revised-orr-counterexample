@@ -104,6 +104,6 @@ alignment:
       lean: "RevisedOrr.counterexample"
       module: "Solution"
       status: "proved"
-      note: "Gives the landscape family, uniformly violated lower bound, limiting mean, and positive spatial correlation at large lengths."
+      note: "Gives the landscape family, uniformly violated lower bound, limiting mean, strictly positive ensemble adjacent-fitness correlation at every length, and positive spatial correlation at large lengths."
 
 acknowledgements: "The development uses Lean and Mathlib."

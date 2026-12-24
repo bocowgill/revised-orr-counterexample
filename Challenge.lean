@@ -126,12 +126,14 @@ def RevisedOrrFiniteGradientClaim : Prop :=
     ∀ ε>0, ∃ N : ℕ, ∀ n≥N, Real.exp 1-1-ε ≤ meanLength L n
 
 /-- Complete counterexample to the revised Orr lower bound. The fitness hypotheses hold,
-the constructed adaptive walks are greedy, and the expected length tends to one. There
-is positive within-landscape correlation for every realization at sufficiently large lengths,
-and the proposed bound fails by a fixed positive gap at *every* positive length. -/
+the adaptive walks are greedy, and the expected length tends to one. Ensemble adjacent-fitness
+correlation is strictly positive at every positive genome length, and within-landscape
+correlation is positive for every realization at sufficiently large lengths. The proposed
+bound fails by a fixed positive gap at every positive length. -/
 theorem counterexample : ∃ (F : FitnessFamily) (L : LengthFamily),
     SatisfiesRosenbergHypotheses F ∧
     (∀ n ω x, GreedyWalk (F n ω) x (L n ω x)) ∧
+    (∀ n, PositivelyCorrelated (firstFitness (F n)) (secondFitness (F n))) ∧
     (∀ n≥100, ∀ ω,
       PositivelyCorrelated (fun p : Edge n ↦ F n ω p.1) (fun p : Edge n ↦ F n ω (flip p.1 p.2))) ∧
     Tendsto (meanLength L) atTop (𝓝 1) ∧

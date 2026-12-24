@@ -872,24 +872,26 @@ theorem uniform_violation : ∃ ε>0, ∀ n, meanLength walkLength n<Real.exp 1-
   linarith only [Real.exp_one_gt_two,density_pos n]
 
 /-- Complete counterexample to the revised Orr lower bound. The fitness hypotheses hold,
-the constructed adaptive walks are greedy, and the expected length tends to one. There
-is positive within-landscape correlation for every realization at sufficiently large lengths,
-and the proposed bound fails by a fixed positive gap at *every* positive length. -/
+the adaptive walks are greedy, and the expected length tends to one. Ensemble adjacent-fitness
+correlation is strictly positive at every positive genome length, and within-landscape
+correlation is positive for every realization at sufficiently large lengths. The proposed
+bound fails by a fixed positive gap at every positive length. -/
 theorem counterexample : ∃ (F : FitnessFamily) (L : LengthFamily),
     SatisfiesRosenbergHypotheses F ∧
     (∀ n ω x, GreedyWalk (F n ω) x (L n ω x)) ∧
+    (∀ n, PositivelyCorrelated (firstFitness (F n)) (secondFitness (F n))) ∧
     (∀ n≥100, ∀ ω,
       PositivelyCorrelated (fun p : Edge n ↦ F n ω p.1) (fun p : Edge n ↦ F n ω (flip p.1 p.2))) ∧
     Tendsto (meanLength L) atTop (𝓝 1) ∧
     ∃ ε>0, ∀ n, meanLength L n<Real.exp 1-1-ε :=
-  ⟨fitness,walkLength,fitness_satisfies_hypotheses,greedy_walk,spatial_correlation_positive,
-    expectedWalkLength_tendsto_one,uniform_violation⟩
+  ⟨fitness,walkLength,fitness_satisfies_hypotheses,greedy_walk,ensemble_correlation_positive,
+    spatial_correlation_positive,expectedWalkLength_tendsto_one,uniform_violation⟩
 
 /-- Rosenberg's revised Orr conjecture fails even for the binary finite gradient case. -/
 theorem revised_orr_false : ¬RevisedOrrFiniteGradientClaim := by
   intro h
   unfold RevisedOrrFiniteGradientClaim at h
-  obtain ⟨F,L,hF,hL,_,_,ε,hε,hbad⟩ := counterexample
+  obtain ⟨F,L,hF,hL,_,_,_,ε,hε,hbad⟩ := counterexample
   obtain ⟨N,hN⟩ := h F L hF hL ε hε
   exact (not_lt_of_ge (hN N le_rfl)) (hbad N)
 
